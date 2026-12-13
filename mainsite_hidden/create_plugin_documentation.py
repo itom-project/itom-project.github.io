@@ -7,7 +7,7 @@ from sphinx.util.console import nocolor
 
 import itom
 import __main__
-import distutils.dir_util
+import shutil
 
 buildernames = ["html"]
 
@@ -63,7 +63,7 @@ def createDocumentation(buildernames):
             app.builder.build_update()
 
         if buildername == "html":
-            distutils.dir_util.copy_tree(outdir, postcopydir)
+            shutil.copytree(outdir, postcopydir, dirs_exist_ok=True)
             print("files copied to ", postcopydir)
 
 

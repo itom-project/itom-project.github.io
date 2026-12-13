@@ -1,7 +1,7 @@
 # this file requires the python package: sphinxcontrib-fulltoc (obtain via pip)
 
-import distutils.dir_util
 import os
+import shutil
 import sys
 
 import __main__
@@ -63,7 +63,7 @@ def createDocumentation(buildernames):
             app.builder.build_update()
 
         if buildername == "html":
-            distutils.dir_util.copy_tree(outdir, postcopydir)
+            shutil.copytree(outdir, postcopydir, dirs_exist_ok=True)
             print("files copied to ", postcopydir)
 
 

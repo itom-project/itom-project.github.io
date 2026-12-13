@@ -24,9 +24,11 @@ def scanForRstFiles(folder, recursive=True):
 # scan all rst-files in mainsite_hidden/source/plugins
 abspath = os.path.join(itom.getCurrentPath(), "source_plugins/plugins")
 destinations = scanForRstFiles(abspath, True)
-dir = itom.ui.getExistingDirectory(
+# the environment variable ITOM_PLUGINDOC_SOURCE_DIR (e.g. set by ITOM_SETUP_RELEASE of
+# itomProject) replaces the dialog
+dir = os.environ.get("ITOM_PLUGINDOC_SOURCE_DIR") or itom.ui.getExistingDirectory(
     "Source directory that is recursively scanned for the rst-files of each plugin",
-    getCurrentPath(),
+    itom.getCurrentPath(),
 )
 
 if not dir is None:
